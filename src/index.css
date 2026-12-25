@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+:root {
+  --color-brand: #087ff5;
+  --color-brand-dark: #0462ca;
+  --color-brand-deep: #062e63;
+  --color-gold: #f5c400;
+  --color-gold-deep: #e0ab00;
+  --color-gold-soft: #fff8d6;
+  --color-ink: #101828;
+  --color-sky: #eaf5ff;
+  --color-ice: #f6faff;
+  --color-line: #dce9f6;
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-accordion: cubic-bezier(0.2, 0.72, 0.14, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Poppins", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.num-tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.03em;
+}
+
+/* Signature UTOO Tech-Blue Blueprint Grid */
+.blue-grid {
+  background-image:
+    linear-gradient(rgba(8, 127, 245, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 127, 245, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.32) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+.dot-grid-blue {
+  background-image: radial-gradient(rgba(8, 127, 245, 0.14) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Frosted Glass Navigation */
+.utoo-nav {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: saturate(1.5) blur(22px);
+  -webkit-backdrop-filter: saturate(1.5) blur(22px);
+  border-bottom: 1px solid rgba(220, 233, 246, 0.92);
+}
+
+/* Clean hidden scrollbar utility for horizontal card carousels */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 3D Flip Mentor Cards (Exact 300x460 Proportion & 900ms Luxury Flip) */
+.flip-scene {
+  perspective: 1400px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 900ms var(--ease-lux);
+}
+
+.flip-scene:hover .flip-card-inner,
+.flip-scene.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* 5V1 / 6V1 Expanding Role Accordion */
+.role-gallery {
+  display: flex;
+  gap: 12px;
+  height: 505px;
+}
+
+.role-card {
+  position: relative;
+  flex: 1 1 0;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    flex-grow 580ms var(--ease-accordion),
+    box-shadow 350ms ease,
+    border-color 300ms ease;
+}
+
+.role-card.is-active {
+  flex-grow: 3.7;
+}
+
+.role-gallery.is-6v1 .role-card.is-active {
+  flex-grow: 4.55;
+}
+
+.role-card-photo {
+  position: absolute;
+  inset: 0;
+  transition: left 520ms var(--ease-accordion), width 520ms var(--ease-accordion), transform 800ms var(--ease-lux), filter 440ms ease;
+}
+
+.role-card.is-active .role-card-photo {
+  left: 48%;
+  width: 52%;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 30%, #000 78%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 30%, #000 78%);
+}
+
+@media (max-width: 1023px) {
+  .role-gallery {
+    flex-direction: column;
+    height: auto;
+  }
+  .role-card {
+    flex: none;
+    height: 96px;
+    transition: height 480ms var(--ease-accordion);
+  }
+  .role-card.is-active {
+    height: 380px;
+  }
+  .role-card.is-active .role-card-photo {
+    left: 48%;
+    width: 52%;
+  }
+}
+
+/* Infinite Horizontal University Marquee */
+@keyframes hmarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.hmarquee-track {
+  display: flex;
+  width: max-content;
+  animation: hmarquee 44s linear infinite;
+}
+
+.hmarquee-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 50s;
+}
+
+.marquee-pause:hover .hmarquee-track {
+  animation-play-state: paused;
+}
+
+/* Infinite 3-Column Vertical Student Testimonials Marquee */
+@keyframes vmarquee {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+.vmarquee-col {
+  animation: vmarquee var(--dur, 46s) linear infinite;
+}
+
+.vmarquee-col.reverse {
+  animation-direction: reverse;
+}
+
+.vmarquee-wrap:hover .vmarquee-col {
+  animation-play-state: paused;
+}
+
+.vmarquee-mask {
+  mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+/* Orbit radar & subtle floating effects */
+@keyframes orbitSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbitCounter {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.orbit-ring {
+  animation: orbitSlow 28s linear infinite;
+}
+
+.orbit-item {
+  animation: orbitCounter 28s linear infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  70% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.ping-ring {
+  animation: pulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Academic Scene Card Film Zoom */
+.scene-card-img {
+  transition: transform 1.1s var(--ease-lux);
+}
+.scene-card:hover .scene-card-img {
+  transform: scale(1.08);
+}
+
+/* Subtle diagonal UTOO x Zebra brand watermark for chat showcase */
+.utoo-chat-watermark {
+  background-image: repeating-linear-gradient(
+    -28deg,
+    rgba(8, 127, 245, 0.03) 0px,
+    rgba(8, 127, 245, 0.03) 2px,
+    transparent 2px,
+    transparent 34px
+  );
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .hmarquee-track,
+  .vmarquee-col,
+  .orbit-ring,
+  .orbit-item,
+  .ping-ring {
+    animation: none !important;
+  }
+  .flip-card-inner,
+  .role-card,
+  .scene-card-img {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #edf4fc;
+}
+::-webkit-scrollbar-thumb {
+  background: #b7d2f2;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #087ff5;
+}
