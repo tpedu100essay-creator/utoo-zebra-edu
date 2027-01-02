@@ -278,7 +278,7 @@ export function HomeView({ onNavigate, onOpenArticle, onOpenChat }) {
       {/* =========================================================
           2. 10-STAGE STUDENT JOURNEY TIMELINE (From Dream to PR)
          ========================================================= */}
-      <section className="py-16 sm:py-20 bg-white border-b border-[#eef4fb]">
+      <section id="home-journey" className="scroll-mt-20 py-16 sm:py-20 bg-white border-b border-[#eef4fb]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
@@ -547,7 +547,7 @@ export function HomeView({ onNavigate, onOpenArticle, onOpenChat }) {
       {/* =========================================================
           4. GLOBAL 11 COUNTRIES & REGIONS COVERAGE
          ========================================================= */}
-      <section className="py-16 bg-[#f6faff] blue-grid border-y border-[#dce9f6]">
+      <section id="home-global" className="scroll-mt-20 py-16 bg-[#f6faff] blue-grid border-y border-[#dce9f6]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
@@ -713,7 +713,7 @@ export function HomeView({ onNavigate, onOpenArticle, onOpenChat }) {
       {/* =========================================================
           6. RECENT VISA APPROVALS & 701-CASE ARCHIVE
          ========================================================= */}
-      <section className="py-16 sm:py-20 bg-[#f6faff] border-y border-[#dce9f6]">
+      <section id="home-cases" className="scroll-mt-20 py-16 sm:py-20 bg-[#f6faff] border-y border-[#dce9f6]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>

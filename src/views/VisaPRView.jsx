@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   ShieldCheck,
   Search,
@@ -37,8 +37,12 @@ import {
 } from '../data/practicalGuidesData';
 import { PointsCalculator } from '../components/PointsCalculator';
 import { StudyCostCalculator } from '../components/StudyCostCalculator';
+import { VisaChecklistHub } from '../components/VisaChecklistHub';
+import { ArtAppealView } from '../components/ArtAppealView';
 
 const VISA_TABS = [
+  { key: 'checklists', label: '签证申请清单', badge: '500/600/820/309/485' },
+  { key: 'art', label: 'ART 拒签上诉 & 学签新规', badge: '原 AAT' },
   { key: 'calculators', label: '双轨打分 & 资金计算器', badge: '2027 新政' },
   { key: 'core', label: '6 大核心签证详解', badge: '30 类目录' },
   { key: 'processing', label: '官方审理周期查询', badge: `${VISA_PROCESSING_TIMES_78.length} 条全量` },
@@ -47,13 +51,25 @@ const VISA_TABS = [
   { key: 'pr', label: 'EOI · 州担 · DAMA · 上诉', badge: '全量政策数据' },
 ];
 
-export function VisaPRView({ onOpenChat, onOpenArticle }) {
-  const [activeTab, setActiveTab] = useState('calculators');
+export function VisaPRView({ navRequest, onNavigate, onOpenChat, onOpenArticle, postLookup }) {
+  const [activeTab, setActiveTab] = useState(
+    navRequest?.view === 'visa' && navRequest?.tab ? navRequest.tab : 'checklists'
+  );
+  const [checklistVisaKey, setChecklistVisaKey] = useState(
+    navRequest?.view === 'visa' && navRequest?.visaKey ? navRequest.visaKey : '500-onshore'
+  );
   const [selectedVisaId, setSelectedVisaId] = useState(CORE_VISAS[0].id);
   const [procQuery, setProcQuery] = useState('');
   const [condQuery, setCondQuery] = useState('');
   const [guideGroup, setGuideGroup] = useState('all'); // 'all' | 'visa' | 'school'
   const [guideQuery, setGuideQuery] = useState('');
+
+  useEffect(() => {
+    if (navRequest?.view === 'visa') {
+      if (navRequest.tab) setActiveTab(navRequest.tab);
+      if (navRequest.visaKey) setChecklistVisaKey(navRequest.visaKey);
+    }
+  }, [navRequest]);
 
   const selectedVisa = CORE_VISAS.find((v) => v.id === selectedVisaId) || CORE_VISAS[0];
 
@@ -99,10 +115,10 @@ export function VisaPRView({ onOpenChat, onOpenArticle }) {
                 </span>
               </div>
               <h1 className="text-[32px] sm:text-[44px] font-extrabold text-[#101828] tracking-tight leading-tight">
-                澳洲签证、资金测算与<span className="text-[#087ff5]">2027 绿卡规划中枢</span>
+                澳洲签证申请清单、ART 上诉与<span className="text-[#087ff5]">2027 绿卡规划中枢</span>
               </h1>
               <p className="mt-3 text-[15.5px] text-[#475467] max-w-2xl leading-relaxed">
-                内置现行 vs 2027-07-01 技术移民双轨打分器、LIN 19/198 留学资金计算器、6 大主流签证材料清单、官方审理周期表、全量 121 条签证条款与 8 州配额 / 13 大 DAMA 协议。
+                内置 500/600/820/309/485 常见签证官方清单与材料自检、ART（原 AAT）拒签上诉指南与 2026 学签书面审理新规、2027 双轨打分器、78 项审理周期与 121 条条款库。
               </p>
             </div>
             <button
@@ -145,6 +161,32 @@ export function VisaPRView({ onOpenChat, onOpenArticle }) {
       </section>
 
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
+        {/* =====================================================
+            TAB 0A: COMMON VISA CHECKLISTS HUB (500/600/820/309/485)
+           ===================================================== */}
+        {activeTab === 'checklists' && (
+          <VisaChecklistHub
+            selectedVisaKey={checklistVisaKey}
+            onSelectVisa={setChecklistVisaKey}
+            onNavigate={onNavigate}
+            onOpenChat={onOpenChat}
+            onOpenArticle={onOpenArticle}
+            onSwitchVisaTab={setActiveTab}
+            postLookup={postLookup}
+          />
+        )}
+
+        {/* =====================================================
+            TAB 0B: ART / AAT REFUSAL APPEAL & 2026 STUDENT REFORM
+           ===================================================== */}
+        {activeTab === 'art' && (
+          <ArtAppealView
+            onNavigate={onNavigate}
+            onOpenChat={onOpenChat}
+            onOpenArticle={onOpenArticle}
+          />
+        )}
+
         {/* =====================================================
             TAB 1: LIVE POINTS CALCULATOR + STUDY COST CALCULATOR
            ===================================================== */}

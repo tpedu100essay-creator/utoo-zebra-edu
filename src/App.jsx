@@ -15,9 +15,11 @@ import { ASSETS } from './data/assets';
 import { NEWS_ARTICLES } from './data/mentorsAndReviews';
 import { RESEARCH_REPORTS_33 } from './data/ausDeepData';
 import { ALL_PRACTICAL_GUIDES, DETAILED_VISA_CASES } from './data/practicalGuidesData';
+import { ART_RELATED_MODAL_POSTS } from './data/artAppealData';
 
 export function App() {
   const [activeView, setActiveView] = useState('home');
+  const [navRequest, setNavRequest] = useState({ view: 'home', ts: 0 });
   const [activeArticle, setActiveArticle] = useState(null);
   const [chatState, setChatState] = useState({ open: false, advisorKey: 'study' });
 
@@ -28,6 +30,7 @@ export function App() {
       ...RESEARCH_REPORTS_33.map((r) => ({ ...r, cover: r.cover || ASSETS.newsCoverAus })),
       ...ALL_PRACTICAL_GUIDES,
       ...DETAILED_VISA_CASES,
+      ...ART_RELATED_MODAL_POSTS.map((p) => ({ ...p, cover: p.cover || ASSETS.newsCoverAppeal })),
     ];
     list.forEach((p) => {
       if (p?.id) map.set(p.id, p.cover ? p : { ...p, cover: ASSETS.newsCoverAus });
@@ -73,8 +76,22 @@ export function App() {
     setChatState((prev) => ({ ...prev, open: false }));
   }, []);
 
-  const handleNavigate = useCallback((viewKey) => {
-    setActiveView(viewKey);
+  const handleNavigate = useCallback((target) => {
+    const req = typeof target === 'string' ? { view: target } : target || { view: 'home' };
+    const nextView = req.view || 'home';
+    setActiveView(nextView);
+    setNavRequest({ ...req, view: nextView, ts: Date.now() });
+
+    if (req.sectionId) {
+      setTimeout(() => {
+        const el = document.getElementById(req.sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 140);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, []);
 
   useEffect(() => {
@@ -103,14 +120,18 @@ export function App() {
           )}
           {activeView === 'study' && (
             <StudyHubView
+              navRequest={navRequest}
               onOpenArticle={handleOpenArticle}
               onOpenChat={handleOpenChat}
             />
           )}
           {activeView === 'visa' && (
             <VisaPRView
+              navRequest={navRequest}
+              onNavigate={handleNavigate}
               onOpenArticle={handleOpenArticle}
               onOpenChat={handleOpenChat}
+              postLookup={postIndex}
             />
           )}
           {activeView === 'tutoring' && (

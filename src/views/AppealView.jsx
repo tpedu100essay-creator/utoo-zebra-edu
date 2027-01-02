@@ -83,7 +83,7 @@ export function AppealView({ onOpenArticle, onOpenChat }) {
       </section>
 
       {/* 8 Appeal Types */}
-      <section className="py-16 sm:py-20">
+      <section id="appeal-scenarios" className="scroll-mt-20 py-16 sm:py-20">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-[11.5px] font-extrabold tracking-[0.26em] uppercase text-[#087ff5]">
@@ -157,7 +157,7 @@ export function AppealView({ onOpenArticle, onOpenChat }) {
           </div>
 
           {/* 8-Step Appeal Pipeline */}
-          <div>
+          <div id="appeal-process" className="scroll-mt-24">
             <h2 className="text-[24px] font-extrabold text-[#101828] mb-6 flex items-center gap-2">
               <Scale className="w-5 h-5 text-[#087ff5]" />
               <span>8 步标准化申诉交付流程</span>
@@ -176,7 +176,7 @@ export function AppealView({ onOpenArticle, onOpenChat }) {
           </div>
 
           {/* Quick-Read Editorial Policy Guides (Open in Desktop DocumentModal!) */}
-          <div>
+          <div id="appeal-articles" className="scroll-mt-24">
             <h2 className="text-[22px] font-extrabold text-[#101828] mb-2">
               必读申诉与学术诚信防坑图文专栏（点击当前页弹窗阅读）
             </h2>

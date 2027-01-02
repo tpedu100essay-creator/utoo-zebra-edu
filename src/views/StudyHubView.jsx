@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Search,
   GraduationCap,
@@ -42,9 +42,17 @@ const STUDY_TABS = [
   { key: 'guides', label: '名校选课 · 延期 · 退费攻略', badge: `${SCHOOL_PRACTICAL_GUIDES.length} 篇图文` },
 ];
 
-export function StudyHubView({ onOpenChat, onOpenArticle }) {
-  const [activeTab, setActiveTab] = useState('courses');
+export function StudyHubView({ navRequest, onOpenChat, onOpenArticle }) {
+  const [activeTab, setActiveTab] = useState(
+    navRequest?.view === 'study' && navRequest?.tab ? navRequest.tab : 'courses'
+  );
   const [schoolGuideQuery, setSchoolGuideQuery] = useState('');
+
+  useEffect(() => {
+    if (navRequest?.view === 'study' && navRequest?.tab) {
+      setActiveTab(navRequest.tab);
+    }
+  }, [navRequest]);
 
   // CRICOS Filter States
   const [courseQuery, setCourseQuery] = useState('');

@@ -92,7 +92,7 @@ export function CountryView({ onOpenChat }) {
         {/* =====================================================
             1. COVERED UNIVERSITIES & 5 MAJOR GROUPS
            ===================================================== */}
-        <section>
+        <section id="country-schools" className="scroll-mt-24">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
               <h2 className="text-[24px] sm:text-[28px] font-extrabold text-[#101828] flex items-center gap-2">
@@ -150,7 +150,7 @@ export function CountryView({ onOpenChat }) {
         {/* =====================================================
             2. UG vs PG GRADING SCALE & 12-MONTH ACADEMIC CALENDAR
            ===================================================== */}
-        <section className="rounded-[30px] bg-[#f6faff] border border-[#dce9f6] p-6 sm:p-9 space-y-10">
+        <section id="country-calendar" className="scroll-mt-24 rounded-[30px] bg-[#f6faff] border border-[#dce9f6] p-6 sm:p-9 space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="text-[11.5px] font-extrabold uppercase tracking-[0.22em] text-[#087ff5]">
@@ -275,7 +275,7 @@ export function CountryView({ onOpenChat }) {
         {/* =====================================================
             3. 3 AUSTRALIAN LANDING ANJIA PACKAGES
            ===================================================== */}
-        <section>
+        <section id="country-arrival" className="scroll-mt-24">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="inline-flex items-center gap-1.5 text-[11.5px] font-extrabold uppercase tracking-[0.22em] text-[#087ff5]">
@@ -357,7 +357,7 @@ export function CountryView({ onOpenChat }) {
         {/* =====================================================
             4. SEARCHABLE 33 CHINA DESIGNATED MEDICAL CENTRES
            ===================================================== */}
-        <section className="rounded-[28px] bg-[#f6faff] border border-[#dce9f6] p-6 sm:p-8">
+        <section id="country-medical" className="scroll-mt-24 rounded-[28px] bg-[#f6faff] border border-[#dce9f6] p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <h2 className="text-[22px] font-extrabold text-[#101828] flex items-center gap-2">

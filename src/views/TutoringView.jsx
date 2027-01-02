@@ -79,7 +79,7 @@ export function TutoringView({ onOpenChat }) {
       </section>
 
       {/* Complete 17 Academic Tutoring Services Matrix */}
-      <section className="py-16 sm:py-20">
+      <section id="tutoring-services" className="scroll-mt-20 py-16 sm:py-20">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
           <div className="text-center max-w-2xl mx-auto">
             <div className="text-[12px] font-bold text-[#087ff5] tracking-wider mb-1.5">
@@ -261,7 +261,9 @@ export function TutoringView({ onOpenChat }) {
 
       {/* Mentor Flip & 5V1 Accordion */}
       <MentorFlipSection defaultTab="tutors" onOpenChat={onOpenChat} compactHeader />
-      <ServiceTeamAccordion defaultMode="5v1" onOpenChat={onOpenChat} />
+      <div id="tutoring-team" className="scroll-mt-20">
+        <ServiceTeamAccordion defaultMode="5v1" onOpenChat={onOpenChat} />
+      </div>
     </div>
   );
 }
